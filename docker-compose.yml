@@ -1,0 +1,32 @@
+services:
+  mongo:
+    image: mongo
+    container_name: rideshare-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: rideshare-backend
+    restart: always
+    ports:
+      - "5001:5001"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/rideshare
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: rideshare-frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

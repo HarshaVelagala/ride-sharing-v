@@ -1,0 +1,40 @@
+═══════════════════════════════════════════════════════════════
+  QUICK FIX - Enter Your MySQL Password
+═══════════════════════════════════════════════════════════════
+
+I need your MySQL root password to complete the setup.
+
+STEP 1: Open Terminal
+
+STEP 2: Run this command (replace YOUR_PASSWORD with your actual MySQL password):
+
+    cd "Ride Sharing V" && ./setup-with-password.sh YOUR_PASSWORD
+
+Examples:
+    cd "Ride Sharing V" && ./setup-with-password.sh root
+    cd "Ride Sharing V" && ./setup-with-password.sh password
+    cd "Ride Sharing V" && ./setup-with-password.sh admin
+
+STEP 3: The script will automatically:
+    ✅ Test the connection
+    ✅ Update the .env file
+    ✅ Create the database
+    ✅ Restart the backend
+
+STEP 4: Try signing up again at http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+
+Don't know your password?
+
+Try these common ones:
+  - root
+  - password
+  - admin
+  - (empty - just press Enter)
+
+Or test it:
+  mysql -u root -p
+
+═══════════════════════════════════════════════════════════════
+
